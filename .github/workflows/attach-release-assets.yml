@@ -1,0 +1,43 @@
+name: Attach verified Lua on RT release assets
+on:
+  push:
+    branches:
+      - release-assets/v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Verify and attach runtime archives
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v1.0.0
+          release_id=473513510
+          target=$(git rev-parse HEAD^)
+          lua=lua-5.4.8-winrt-arm32.zip
+          luajit=luajit-2.1-winrt-arm32.zip
+          sha256sum --check "$lua.sha256" "$luajit.sha256"
+          for archive in "$lua" "$luajit"; do
+            unzip -tq "$archive"
+            unzip -p "$archive" BUILD-INFO.txt | grep -Fx "Source commit: $target"
+          done
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id")
+          jq -e --arg tag "$tag" --arg target "$target" \
+            '.draft and .tag_name == $tag and .target_commitish == $target' <<< "$release"
+          uploaded=$(jq -r '.assets[].name' <<< "$release")
+          missing=()
+          for asset in "$lua" "$lua.sha256" "$luajit" "$luajit.sha256"; do
+            if ! grep -Fxq "$asset" <<< "$uploaded"; then missing+=("$asset"); fi
+          done
+          if (( ${#missing[@]} )); then
+            gh release upload "$tag" "${missing[@]}" --repo "$GITHUB_REPOSITORY"
+          fi
