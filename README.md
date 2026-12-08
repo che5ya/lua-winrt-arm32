@@ -24,7 +24,7 @@ On Windows RT, run `bin\lua.exe tests\smoke.lua` from the Lua output folder and 
 
 ## Licenses
 
-The port scripts use MIT. Lua, LuaJIT, and imported patches retain their own notices. [Port license](LICENSE) · [Lua license](licenses/Lua.txt) · [LuaJIT license](licenses/LuaJIT.txt)
+The port scripts use MIT. Lua, LuaJIT, and imported patches retain their notices. [Port license](LICENSE) · [Lua license](licenses/Lua.txt) · [LuaJIT license](licenses/LuaJIT.txt) · [Thumb-2 notices](licenses/luajit-thumb2/PORT-NOTICE.txt)
 
 ## Credits
 
