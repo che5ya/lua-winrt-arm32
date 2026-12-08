@@ -5,6 +5,8 @@ Lua and LuaJIT for Windows RT 8.1 ARM32. These builds target the Surface RT desk
 - **Lua 5.4.8** includes `lua.exe`, `luac.exe`, and a static library.
 - **LuaJIT 2.1** uses a Windows ARM32 Thumb-2 port with FFI and JIT support. Windows native exception unwinding and the LuaJIT profiler are disabled.
 
+Download the Lua or LuaJIT ZIP for Windows RT. [Latest release](https://github.com/che5ya/lua-winrt-arm32/releases/latest)
+
 ## Build
 
 Use an x86-64 Linux host with Git, curl, Python 3, Make, a C compiler, `arm-linux-gnueabihf-gcc`, and `qemu-arm`. The source revisions and checksums are pinned. [Source lock](sources.lock.json)
