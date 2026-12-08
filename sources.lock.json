@@ -1,0 +1,23 @@
+{
+  "toolchain": {
+    "repository": "https://github.com/mstorsjo/llvm-mingw",
+    "tag": "20261202",
+    "commit": "10242c0ae0aa9b25d29b26065d04165da17d1f90",
+    "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-msvcrt-ubuntu-22.04-x86_64.tar.xz",
+    "sha256": "f3dc5a5eae99d9f4db82caba3905ff2212e1d04d39f84a0c5ce0447608b20917",
+    "target": "armv7-w64-mingw32",
+    "crt": "msvcrt",
+    "license": "See archive license files; LLVM is Apache-2.0 WITH LLVM-exception"
+  },
+  "lua": {
+    "version": "5.4.8",
+    "source_url": "https://www.lua.org/ftp/lua-5.4.8.tar.gz",
+    "fallback_url": "https://github.com/mesonbuild/wrapdb/releases/download/lua_5.4.8-1/lua-5.4.8.tar.gz",
+    "sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae"
+  },
+  "luajit": {
+    "repository": "https://github.com/LuaJIT/LuaJIT",
+    "branch": "v2.1",
+    "revision": "b82d612fe6d4d9901e63cb9fb9d7ddd201b03180"
+  }
+}
